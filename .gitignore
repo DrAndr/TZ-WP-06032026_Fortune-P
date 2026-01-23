@@ -9,11 +9,11 @@ wordpress/
 # all plugins
 wp-content/plugins/*
 # except DEMO-Doctors-Plugin
-# !wp-content/plugins/Doctors-Plugin-DM/
+!wp-content/plugins/Doctors-Plugin-DM/
 
 wp-content/themes/*
 # except DEMO Doctors theme
-# !wp-content/themes/doctors
+!wp-content/themes/doctors
 
 */**/node_modules
 */**/package-lock.json
