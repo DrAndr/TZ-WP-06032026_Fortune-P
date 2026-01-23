@@ -4,17 +4,17 @@
 *.php-cs-fixer.dist.php
 
 
-wordpress/**/*
+wordpress_data/**/*
 !wordpress/.gitkeep
 
 # all plugins
-wp-content/plugins/*
+content/plugins/*
 # except DEMO-Doctors-Plugin
-!wp-content/plugins/Doctors-Plugin-DM/
+!content/plugins/Doctors-Plugin-DM/
 
-wp-content/themes/*
+/content/themes/*
 # except DEMO Doctors theme
-!wp-content/themes/doctors
+!/content/themes/doctors
 
 */**/node_modules
 */**/package-lock.json

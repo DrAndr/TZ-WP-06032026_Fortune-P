@@ -42,7 +42,6 @@ if [ ! -f "wp-config.php" ]; then
   fi
 fi
 
-# Создаем wp-config.php если его нет
 if [ ! -f "wp-config.php" ]; then
   echo "Creating wp-config.php..."
   wp config create \
@@ -53,7 +52,7 @@ if [ ! -f "wp-config.php" ]; then
     --allow-root
 fi
 
-# Устанавливаем правильные права
+# change permissions
 echo "Setting permissions..."
 chown -R www-data:www-data /var/www/html
 
@@ -71,7 +70,6 @@ if ! wp core is-installed --allow-root 2>/dev/null; then
 
   echo "Importing default database >>"
 
-  # Новый путь к SQL файлу
   SQL_FILE_PATH="/docker-init/init.sql"
   if [[ -f "$SQL_FILE_PATH" && -s "$SQL_FILE_PATH" ]]; then
     if grep -iqE 'CREATE|INSERT|ALTER|UPDATE|DELETE' "$SQL_FILE_PATH"; then
