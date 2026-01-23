@@ -12,11 +12,11 @@ class Assets
 
     public function enqueueStyles(): void
     {
-        wp_enqueue_style('doctors-plugin-css', __DIR__.'/assets/css/styles.css', [], '1.0.0');
+        wp_enqueue_style('doctors-plugin-css', plugins_url('assets/css/styles.css', __DIR__ . '/../'), [], '1.0.0');
     }
 
     public function enqueueScripts(): void
     {
-        wp_enqueue_script('doctors-plugin-js', __DIR__.'/assets/js/scripts.js', ['jquery'], '1.0.0', true);
+        wp_enqueue_script('doctors-plugin-js', plugins_url('assets/js/scripts.js', __DIR__ . '/../'), ['jquery'], '1.0.0', true);
     }
 }

@@ -23,7 +23,6 @@ class TemplateLoader
 
         if (is_post_type_archive('doctor')) {
             $custom = $this->template_path . 'archive-doctor.php';
-            // $custom = $this->template_path . 'taxonomy-city.php';
             if (file_exists($custom)) {
                 return $custom;
             }

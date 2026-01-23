@@ -1,0 +1,244 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+
+#page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.site-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.site-main>* {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 390px;
+    margin: 0 auto;
+}
+
+.cities-list,
+.specializations-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.cities-list li,
+.specializations-list li {
+    background-color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cities-list li:hover,
+.specializations-list li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cities-list a,
+.specializations-list a {
+    text-decoration: none;
+    color: #0073aa;
+    font-weight: 500;
+}
+
+.cities-list a:hover,
+.specializations-list a:hover {
+    color: #005177;
+}
+
+
+.site-header,
+.site-footer {
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+
+.main-navigation {
+    margin-top: 10px;
+}
+
+.main-navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+}
+
+.main-navigation a {
+    text-decoration: none;
+    color: #0073aa;
+}
+
+.main-navigation a:hover {
+    color: #005177;
+}
+
+
+@media (max-width: 768px) {
+
+    .cities-list,
+    .specializations-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-navigation ul {
+        flex-direction: column;
+    }
+}
+
+
+.site-main.archive {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+    flex-direction: column;
+}
+
+
+.site-main.archive .page-header {
+    margin-bottom: 2rem;
+}
+
+.site-main.archive .page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.site-main.archive .page-title span {
+    color: #0073e6;
+
+}
+
+.site-main.archive .articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    min-width: 390px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+
+
+
+.site-main.archive .articles article.doctor {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-main.archive .articles article.doctor:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+.site-main.archive .articles article.doctor a.post-thumbnail {
+    display: block;
+    overflow: hidden;
+}
+
+.site-main.archive article.doctor a.post-thumbnail img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.site-main.archive .articles article.doctor a.post-thumbnail img:hover {
+    transform: scale(1.05);
+}
+
+
+.site-main.archive .articles article.doctor .entry-header .entry-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1rem;
+    color: #222;
+}
+
+.site-main.archive .articles article.doctor .entry-header .entry-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.site-main.archive article.doctor .entry-header .entry-title a:hover {
+    color: #0073e6;
+}
+
+
+.site-main.archive .articles article.doctor .entry-content {
+    font-size: 1rem;
+    color: #555;
+    padding: 0 1rem 1rem 1rem;
+}
+
+
+.site-main.archive .articles article.doctor .entry-footer {
+    padding: 0 1rem 1rem 1rem;
+    font-size: 0.875rem;
+    color: #888;
+}
+
+@media screen and (max-width: 992px) {
+    .site-main.archive .articles {
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .site-main.archive .articles {
+        grid-template-columns: 1fr;
+
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .site-main.archive .articles article.doctor {
+        margin-bottom: 1.5rem;
+    }
+}

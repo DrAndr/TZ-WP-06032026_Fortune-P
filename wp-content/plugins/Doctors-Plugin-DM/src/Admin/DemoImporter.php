@@ -128,7 +128,7 @@ class DemoImporter
 
     protected function setDefaultThumbnail(int $post_id): void
     {
-        $image_path = plugin_dir_path(dirname(__DIR__)) . 'src/assets/img/doctor.jpg';
+        $image_path = plugin_dir_path(dirname(__DIR__)) . 'src/assets/img/doctor.webp';
 
         if (!file_exists($image_path)) {
             return; // no image found, something went wrong

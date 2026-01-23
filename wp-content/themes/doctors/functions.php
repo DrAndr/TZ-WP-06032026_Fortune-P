@@ -146,6 +146,13 @@ function doctors_scripts()
     wp_enqueue_style('doctors-style', get_stylesheet_uri(), array(), _S_VERSION);
     wp_style_add_data('doctors-style', 'rtl', 'replace');
 
+    wp_enqueue_style(
+        'doctors-custom-style',
+        get_template_directory_uri() . '/assets/css/style.css',
+        array('doctors-style'),
+        _S_VERSION
+    );
+
     wp_enqueue_script('doctors-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
 
     if (is_singular() && comments_open() && get_option('thread_comments')) {

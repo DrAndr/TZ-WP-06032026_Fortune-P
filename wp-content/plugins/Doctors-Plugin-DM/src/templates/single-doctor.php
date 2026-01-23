@@ -1,78 +1,78 @@
 <?php
 get_header();
 
-// Получаем текущий пост
 global $post;
 
-// Метаполя
 $experience = get_post_meta($post->ID, '_doctor_experience', true);
-$price      = get_post_meta($post->ID, '_doctor_tax', true); // используем как цену
+$price      = get_post_meta($post->ID, '_doctor_price', true); // используем как цену
 $rating     = get_post_meta($post->ID, '_doctor_rating', true);
 
-// Таксономии
 $specializations = get_the_terms($post->ID, 'specialization');
 $cities          = get_the_terms($post->ID, 'city');
 
-echo '<h1>======= Single Doctor Template ========</h1>';
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class('doctor-single'); ?>>
 
-    <!-- Заголовок -->
     <h1><?php the_title(); ?></h1>
 
-    <!-- Миниатюра -->
-    <?php if (has_post_thumbnail()): ?>
-        <div class="doctor-image">
-            <?php the_post_thumbnail('large'); ?>
-        </div>
-    <?php endif; ?>
+    <div class="doctor-details-wrapper">
+        <?php if (has_post_thumbnail()): ?>
+            <div class="doctor-image">
+                <?php the_post_thumbnail('large'); ?>
+            </div>
+        <?php endif; ?>
 
-    <!-- Краткое описание -->
-    <?php if (has_excerpt()): ?>
-        <div class="doctor-excerpt">
-            <?php the_excerpt(); ?>
-        </div>
-    <?php endif; ?>
 
-    <!-- Основной контент -->
+
+        <div class="doctor-details">
+            <div class="doctor-meta">
+                <div>
+                    <?php if ($experience): ?>
+                        <span class="doctor-experience"><strong><?php _e('Experience:', 'doctors'); ?></strong> <?php echo esc_html($experience); ?> <?php _e('years', 'doctors'); ?></span>
+                    <?php endif; ?>
+                </div>
+                    <?php if ($price): ?>
+                        <span class="doctor-price"><strong><?php _e('Price from:', 'doctors'); ?></strong> <?php echo esc_html($price); ?></span>
+                    <?php endif; ?>
+            </div>   
+
+            <div class="doctor-taxonomies">
+                <?php if ($specializations && !is_wp_error($specializations)): ?>
+                    <ul class="doctor-specialization taxonom-entries"><?php _e('Specializations:', 'doctors'); ?>
+                    <?php
+                    foreach ($specializations as $specialization): ?>
+                            <li>
+                                <a href="<?php echo esc_url(get_term_link($specialization)); ?>">
+                                    <?php echo esc_html($specialization->name); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+                <?php if ($cities && !is_wp_error($cities)): ?>
+                    <ul class="doctor-city taxonom-entries"><?php _e('City:', 'doctors'); ?>
+                    <?php
+                        foreach ($cities as $city): ?>
+                                <li>
+                                    <a href="<?php echo esc_url(get_term_link($city)); ?>">
+                                        <?php echo esc_html($city->name); ?>
+                                    </a>
+                                </li>
+                            <?php endforeach;
+                    ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
     <div class="doctor-content">
         <?php the_content(); ?>
     </div>
-
-    <!-- Метаполя -->
-    <div class="doctor-meta">
-        <?php if ($experience): ?>
-            <p><strong><?php _e('Experience:', 'doctors'); ?></strong> <?php echo esc_html($experience); ?> <?php _e('years', 'doctors'); ?></p>
-        <?php endif; ?>
-
-        <?php if ($price): ?>
-            <p><strong><?php _e('Price from:', 'doctors'); ?></strong> <?php echo esc_html($price); ?></p>
-        <?php endif; ?>
-
+    <div class="doctor-meta">                    
         <?php if ($rating): ?>
-            <p><strong><?php _e('Rating:', 'doctors'); ?></strong> <?php echo esc_html($rating); ?></p>
-        <?php endif; ?>
-    </div>
-
-    <!-- Таксономии -->
-    <div class="doctor-taxonomies">
-        <?php if ($specializations && !is_wp_error($specializations)): ?>
-            <p><strong><?php _e('Specializations:', 'doctors'); ?></strong>
-                <?php
-                $spec_names = wp_list_pluck($specializations, 'name');
-            echo implode(', ', $spec_names);
-            ?>
-            </p>
-        <?php endif; ?>
-
-        <?php if ($cities && !is_wp_error($cities)): ?>
-            <p><strong><?php _e('City:', 'doctors'); ?></strong>
-                <?php
-            $city_names = wp_list_pluck($cities, 'name');
-            echo implode(', ', $city_names);
-            ?>
-            </p>
+            <span class="doctor-rating"><strong><?php _e('Rating:', 'doctors'); ?></strong> <?php echo esc_html($rating); ?></span>
         <?php endif; ?>
     </div>
 
