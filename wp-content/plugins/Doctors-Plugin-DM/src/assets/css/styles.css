@@ -231,8 +231,6 @@
 
  }
 
- .pagination ul.page-numbers li {}
-
  .pagination ul.page-numbers li a,
  .pagination ul.page-numbers li span.page-numbers {
      display: inline-block;
