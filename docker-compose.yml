@@ -1,6 +1,6 @@
 # Created by Yanush Andrey
 
-version: "3.8"
+#version: "3.8"
 services:
   db:
     image: mariadb:12.1
