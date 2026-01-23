@@ -4,7 +4,8 @@
 *.php-cs-fixer.dist.php
 
 
-wordpress/*
+wordpress/**/*
+!wordpress/.gitkeep
 
 # all plugins
 wp-content/plugins/*
