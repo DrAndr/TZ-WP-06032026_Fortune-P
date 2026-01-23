@@ -31,7 +31,7 @@ services:
 
     networks:
       - main
-    container_name: wp_doctors_dev
+    container_name: wp_doctor_plugin
     depends_on:
       - db
 

@@ -40,9 +40,9 @@ if ! wp core is-installed --allow-root; then # check if WP is installed, if not 
   wp core install \
     --url="http://localhost:8080" \
     --title="Doctors blog" \
-    --admin_user="$ADMIN_USER" \
-    --admin_password="$ADMIN_PASSWORD" \
-    --admin_email="$ADMIN_EMAIL" \
+    --admin_user="admin" \
+    --admin_password="admin" \
+    --admin_email="admin@example.com" \
     --skip-email \
     --allow-root
 
