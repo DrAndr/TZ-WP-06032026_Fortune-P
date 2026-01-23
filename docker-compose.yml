@@ -1,25 +1,22 @@
-# Created by Yanush Andrey
-
-#version: "3.8"
 services:
   db:
     image: mariadb:12.1
     container_name: mariadb10_wdp_dev
-
     environment:
       MARIADB_ROOT_PASSWORD: ${WORDPRESS_DB_PASSWORD}
-      MARIADB_DATABASE: ${WORDPRESS_DB_NAME} # main
+      MARIADB_DATABASE: ${WORDPRESS_DB_NAME}
       MARIADB_USER: ${WORDPRESS_DB_USER}
     networks:
       - main
     ports:
       - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
 
   wordpress:
     ports:
       - "8080:80"
       - "9502:9502"
-
     environment:
       WORDPRESS_DB_HOST: ${WORDPRESS_DB_HOST}
       WORDPRESS_DB_USER: ${WORDPRESS_DB_USER}
@@ -28,26 +25,29 @@ services:
       WORDPRESS_DEBUG: ${WORDPRESS_DEBUG}
       XDEBUG_SESSION: ${XDEBUG_SESSION}
       XDEBUG_MODE: ${XDEBUG_MODE}
-
     networks:
       - main
     container_name: wp_doctor_plugin
     depends_on:
       - db
-
     build:
       context: .
-
+      dockerfile: Dockerfile
     volumes:
-      - ./wp-content/plugins/:/var/www/html/wp-content/plugins/:rw
-      - ./wp-content/themes/:/var/www/html/wp-content/themes/:rw
-      - ./wordpress/:/var/www/html/:rw
+      - ./content/plugins/:/var/www/html/wp-content/plugins/:rw
+      - ./content/themes/:/var/www/html/wp-content/themes/:rw
+
+      - ./uploads/:/var/www/html/wp-content/uploads/:rw
+
+      - wordpress_data:/var/www/html
+
       - ./docker/config/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini:rw
-      - ./docker/init.sql:/var/www/html/init.sql
+      # - ./docker/init.sql:/var/www/html/init.sql:ro
+      - ./docker/init.sql:/docker-init/init.sql:ro
 
 volumes:
-  db: {}
-  wordpress: {}
+  db_data:
+  wordpress_data:
 
 networks:
   main:

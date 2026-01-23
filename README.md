@@ -122,4 +122,8 @@ cd /var/www/html/wordpress
 wp scaffold \_s doctors --theme_name="Doctors" --author="YanyshAndrey" --allow-root
 
 chown -R www-data:www-data wp-content/themes/doctors
+
+export DB
+
+docker exec -i wp_doctor_plugin wp db export - --allow-root > main_backup.sql
 ```
