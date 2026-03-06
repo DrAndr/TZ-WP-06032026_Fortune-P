@@ -1,16 +1,17 @@
 
 .vscode
 .env
+.idea
 *.php-cs-fixer.dist.php
 
 
-wordpress_data/**/*
+/wordpress_data/**/*
 !wordpress/.gitkeep
 
 # all plugins
 content/plugins/*
 # except DEMO-Doctors-Plugin
-!content/plugins/Doctors-Plugin-DM/
+!content/plugins/Doctors-Plugin-DM
 
 /content/themes/*
 # except DEMO Doctors theme
