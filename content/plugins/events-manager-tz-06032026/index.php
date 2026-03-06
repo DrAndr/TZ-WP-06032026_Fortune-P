@@ -1,0 +1,17 @@
+<?php
+/**
+ * Plugin Name: Events Manager [TZ]
+ * Description: Создание и редактирование списка событий, для вывода на странице через шорткод
+ * Version:     1.0.0
+ * Author:      Януш Андрей
+ */
+defined('ABSPATH') || exit;
+define('EVENTS_MANAGER_DIR', plugin_dir_path(__FILE__));
+
+require_once EVENTS_MANAGER_DIR . 'constants.php';
+
+require_once EVENTS_MANAGER_DIR . 'inc/post-type.php';
+require_once EVENTS_MANAGER_DIR . 'inc/repository.php';
+require_once EVENTS_MANAGER_DIR . 'inc/shortcode.php';
+require_once EVENTS_MANAGER_DIR . 'inc/assets.php';
+
