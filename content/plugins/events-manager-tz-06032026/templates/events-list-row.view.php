@@ -22,7 +22,7 @@
         role="button"
         aria-label="<?= $title; ?>"
 >
-    <td class="em-col-date"><?= $date_formatted; ?></td>
     <td class="em-col-title"><?= $title; ?></td>
     <td class="em-col-place"><?= $place; ?></td>
+    <td class="em-col-date"><?= $date_formatted; ?></td>
 </tr>

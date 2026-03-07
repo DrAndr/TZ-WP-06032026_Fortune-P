@@ -5,28 +5,30 @@
 ?>
 
 <div class="em-wrapper" id="em-wrapper">
+    <h2 class="em-title"><?= __('Ближайшие события', 'events-manager'); ?></h2>
 
+    <div class="em-map-sticky" id="em-map-sticky">
+        <div id="em-ymap"></div>
+    </div>
 
     <div class="em-events-section">
-        <h2 class="em-title"><?php __('Ближайшие события', 'events-manager'); ?></h2>
 
         <div class="em-table-wrap">
             <table class="em-table" id="em-table">
                 <thead>
                 <tr>
-
                     <th class="em-col-title em-th-sortable" data-col="title" data-dir="" aria-sort="none">
-                        <span class="em-th-label"><?php __('Евент', 'events-manager'); ?></span>
-                        <span class="em-sort-arrows" aria-hidden="true"><i class="em-arr em-arr-up"></i><i
-                                    class="em-arr em-arr-dn"></i></span>
-                    </th>
-                    <th class="em-col-date em-th-sortable" data-col="date" data-dir="" aria-sort="none">
-                        <span class="em-th-label"><?php __('Дата', 'events-manager'); ?></span>
+                        <span class="em-th-label"><?= __('Евент', 'events-manager'); ?></span>
                         <span class="em-sort-arrows" aria-hidden="true"><i class="em-arr em-arr-up"></i><i
                                     class="em-arr em-arr-dn"></i></span>
                     </th>
                     <th class="em-col-place em-th-sortable" data-col="place" data-dir="" aria-sort="none">
-                        <span class="em-th-label"><?php __('Место', 'events-manager'); ?></span>
+                        <span class="em-th-label"><?= __('Место', 'events-manager'); ?></span>
+                        <span class="em-sort-arrows" aria-hidden="true"><i class="em-arr em-arr-up"></i><i
+                                    class="em-arr em-arr-dn"></i></span>
+                    </th>
+                    <th class="em-col-date em-th-sortable" data-col="date" data-dir="" aria-sort="none">
+                        <span class="em-th-label"><?= __('Дата', 'events-manager'); ?></span>
                         <span class="em-sort-arrows" aria-hidden="true"><i class="em-arr em-arr-up"></i><i
                                     class="em-arr em-arr-dn"></i></span>
                     </th>

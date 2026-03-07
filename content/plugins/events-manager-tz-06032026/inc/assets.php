@@ -33,7 +33,7 @@ add_action('wp_enqueue_scripts', function (): void {
 
     wp_enqueue_script(
         'em-script',
-        EVENTS_MANAGER__URL . 'assets/js/scripts.js',
+        EVENTS_MANAGER__URL . 'assets/js/main.js',
         ['yandex-maps'],
         EVENTS_MANAGER__VERSION,
         true
