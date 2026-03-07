@@ -18,7 +18,8 @@ require_once EVENTS_MANAGER__DIR . 'inc/metabox.php';
 require_once EVENTS_MANAGER__DIR . 'inc/settings.php';
 require_once EVENTS_MANAGER__DIR . 'inc/repository.php';
 
-require_once EVENTS_MANAGER__DIR . 'inc/shortcode.php';
-require_once EVENTS_MANAGER__DIR . 'inc/assets.php';
+require_once EVENTS_MANAGER__DIR . 'inc/shortcode.php'; // 0
+require_once EVENTS_MANAGER__DIR . 'inc/ajax.php'; // 1
+require_once EVENTS_MANAGER__DIR . 'inc/assets.php'; // 2
 
 

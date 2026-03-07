@@ -34,4 +34,17 @@ class EmEventsRepository
     {
         return (string)get_option('em_yandex_api_key', '');
     }
+
+    static public function get_event_meta(WP_Post $event)
+    {
+        $meta = get_post_meta($event->ID);
+
+        return [
+            'date_raw' => $meta['em_event_date'][0] ?? '',
+            'place' => $meta['em_event_place'][0] ?? '',
+            'lat' => $meta['em_event_lat'][0] ?? '',
+            'lng' => $meta['em_event_lng'][0] ?? '',
+            'geo_error' => $meta['em_event_geo_error'][0] ?? '',
+        ];
+    }
 }
