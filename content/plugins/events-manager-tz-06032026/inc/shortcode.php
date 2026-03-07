@@ -9,6 +9,6 @@ add_shortcode('events_list', function (array $atts): string {
     $events = EmEventsRepository::get_events(0, $per_page);
 
     ob_start();
-    include_once(EVENTS_MANAGER_DIR . '/templates/events-list.php');
+    include_once(EVENTS_MANAGER_DIR . '/templates/events-list.view.php');
     return ob_get_clean();
 });

@@ -10,8 +10,15 @@ define('EVENTS_MANAGER_DIR', plugin_dir_path(__FILE__));
 
 require_once EVENTS_MANAGER_DIR . 'constants.php';
 
+require_once EVENTS_MANAGER_DIR . 'inc/services/geocoder/geocode.abstract.class.php';
+require_once EVENTS_MANAGER_DIR . 'inc/services/geocoder/yandex-geocode.class.php';
+
 require_once EVENTS_MANAGER_DIR . 'inc/post-type.php';
+require_once EVENTS_MANAGER_DIR . 'inc/metabox.php';
+require_once EVENTS_MANAGER_DIR . 'inc/settings.php';
 require_once EVENTS_MANAGER_DIR . 'inc/repository.php';
+
 require_once EVENTS_MANAGER_DIR . 'inc/shortcode.php';
 require_once EVENTS_MANAGER_DIR . 'inc/assets.php';
+
 
