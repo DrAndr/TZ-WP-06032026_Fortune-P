@@ -8,7 +8,7 @@
  * @package Doctors
  */
 
-if (! defined('_S_VERSION')) {
+if (!defined('_S_VERSION')) {
     // Replace the version number of the theme on each release.
     define('_S_VERSION', '1.0.0');
 }
@@ -95,13 +95,14 @@ function doctors_setup()
     add_theme_support(
         'custom-logo',
         array(
-            'height'      => 250,
-            'width'       => 250,
-            'flex-width'  => true,
+            'height' => 250,
+            'width' => 250,
+            'flex-width' => true,
             'flex-height' => true,
         )
     );
 }
+
 add_action('after_setup_theme', 'doctors_setup');
 
 /**
@@ -115,6 +116,7 @@ function doctors_content_width()
 {
     $GLOBALS['content_width'] = apply_filters('doctors_content_width', 640);
 }
+
 add_action('after_setup_theme', 'doctors_content_width', 0);
 
 /**
@@ -126,16 +128,17 @@ function doctors_widgets_init()
 {
     register_sidebar(
         array(
-            'name'          => esc_html__('Sidebar', 'doctors'),
-            'id'            => 'sidebar-1',
-            'description'   => esc_html__('Add widgets here.', 'doctors'),
+            'name' => esc_html__('Sidebar', 'doctors'),
+            'id' => 'sidebar-1',
+            'description' => esc_html__('Add widgets here.', 'doctors'),
             'before_widget' => '<section id="%1$s" class="widget %2$s">',
-            'after_widget'  => '</section>',
-            'before_title'  => '<h2 class="widget-title">',
-            'after_title'   => '</h2>',
+            'after_widget' => '</section>',
+            'before_title' => '<h2 class="widget-title">',
+            'after_title' => '</h2>',
         )
     );
 }
+
 add_action('widgets_init', 'doctors_widgets_init');
 
 /**
@@ -159,6 +162,7 @@ function doctors_scripts()
         wp_enqueue_script('comment-reply');
     }
 }
+
 add_action('wp_enqueue_scripts', 'doctors_scripts');
 
 require_once get_template_directory() . '/inc/class-tgm-plugin-activation.php';
@@ -166,23 +170,23 @@ add_action('tgmpa_register', function () {
 
     $plugins = [
         [
-            'name' => 'CirToLat',
-            'slug' => 'cir-to-lat',
+            'name' => 'Cyr‑To‑Lat',
+            'slug' => 'cyr2lat',
             'required' => true,
         ],
         [
-            'name' => 'Doctors Plugin',
-            'slug' => 'doctors-plugin-demo',
+            'name' => 'Events Manager [TZ]',
+            'slug' => 'events-manager-tz-06032026',
             'source' => '',
             'required' => true,
         ],
     ];
 
     $config = [
-        'id'           => 'doctors',
-        'menu'         => '',
-        'has_notices'  => true,
-        'dismissable'  => false,
+        'id' => 'doctors',
+        'menu' => '',
+        'has_notices' => true,
+        'dismissable' => false,
         'is_automatic' => true,
     ];
 
