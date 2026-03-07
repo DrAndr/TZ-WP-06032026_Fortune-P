@@ -3,16 +3,17 @@
 class EmEventsRepository
 {
 
-    static public function get_events(int $offset = 0, int $limit = EVENTS_MANAGER_PER_PAGE): array
+    static public function get_events(int $offset = 0, int $limit = EVENTS_MANAGER__PER_PAGE): array
     {
-        $limit = min(EVENTS_MANAGER_PER_PAGE, EVENTS_MANAGER_PER_PAGE_MAX);
+        // normalize limit. appropriated range from 1 to 100
+        $limit = max(EVENTS_MANAGER__PER_PAGE_MIN, min($limit, EVENTS_MANAGER__PER_PAGE_MAX));
 
-        $tz = wp_timezone();
-        $now = (new DateTimeImmutable('today', $tz))
-            ->setTimezone(new DateTimeZone('UTC'))
+        // define today date
+        $today = (new DateTimeImmutable('today', wp_timezone())) // include today date (even in pastime, but not yesterday)
+        ->setTimezone(new DateTimeZone('UTC'))
             ->format('Y-m-d H:i:s');
 
-        $posts = get_posts([
+        return get_posts([
             'post_type' => 'events-manager',
             'post_status' => 'publish',
             'posts_per_page' => $limit,
@@ -22,14 +23,11 @@ class EmEventsRepository
             'order' => 'ASC',
             'meta_query' => [[
                 'key' => 'em_event_date',
-                'value' => $now,
+                'value' => $today,
                 'compare' => '>=',
                 'type' => 'DATETIME',
             ]],
         ]);
-        print_r(['===' => $posts]);
-        die();
-        return $posts;
     }
 
     static public function get_yandex_api_key(): string

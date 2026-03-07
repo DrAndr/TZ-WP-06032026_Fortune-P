@@ -11,9 +11,9 @@ add_action('wp_enqueue_scripts', function (): void {
 
     wp_enqueue_style(
         'em-styles',
-        EVENTS_MANAGER_URL . 'assets/css/styles.css',
+        EVENTS_MANAGER__URL . 'assets/css/styles.css',
         [],
-        EVENTS_MANAGER_VERSION
+        EVENTS_MANAGER__VERSION
     );
 
     // region yandex-map
@@ -33,9 +33,9 @@ add_action('wp_enqueue_scripts', function (): void {
 
     wp_enqueue_script(
         'em-script',
-        EVENTS_MANAGER_URL . 'assets/js/events.js',
+        EVENTS_MANAGER__URL . 'assets/js/events.js',
         ['yandex-maps'],
-        EVENTS_MANAGER_VERSION,
+        EVENTS_MANAGER__VERSION,
         true
     );
 

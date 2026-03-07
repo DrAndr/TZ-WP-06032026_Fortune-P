@@ -1,6 +1,7 @@
 <?php
 /** @var int $per_page */
 /** @var array $events */
+/** @var callable $event_row_builder */
 ?>
 
 <div class="em-wrapper" id="em-wrapper">
@@ -21,17 +22,11 @@
             </thead>
             <tbody>
             <?php
+
             if (!empty($events)) {
+       
                 foreach ($events as $event) {
-                    $event_date = get_post_meta($event->ID, 'em_event_date', true);
-                    $event_place = get_post_meta($event->ID, 'em_event_place', true);
-                    ?>
-                    <tr>
-                        <td><?= $event_date ?></td>
-                        <td><?= get_the_title($event) ?></td>
-                        <td><?= $event_place ?></td>
-                    </tr>
-                    <?php
+                    echo $event_row_builder($event);
                 }
             } else {
                 echo '<tr><td colspan="3" >'

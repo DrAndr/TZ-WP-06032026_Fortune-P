@@ -28,9 +28,8 @@ function em_render_meta_box(WP_Post $post): void
 
     $display_date = '';
     if ($date) {
-        $tz = wp_timezone();
         $dt = new DateTimeImmutable($date, new DateTimeZone('UTC'));
-        $display_date = $dt->setTimezone($tz)->format('Y-m-d');
+        $display_date = $dt->setTimezone(wp_timezone())->format('Y-m-d');
     }
 
     if ($lat !== '' && $lng !== '') {
@@ -51,7 +50,7 @@ function em_render_meta_box(WP_Post $post): void
     }
 
 //    ob_start();
-    include_once(EVENTS_MANAGER_DIR . 'templates/metabox.view.php');
+    include_once(EVENTS_MANAGER__DIR . 'templates/metabox.view.php');
 //    echo ob_get_clean();
 }
 
@@ -75,8 +74,7 @@ function em_save_meta(int $post_id, WP_Post $post): void
     if (!empty($_POST['em_event_date'])) {
         $raw = sanitize_text_field(wp_unslash($_POST['em_event_date']));
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $raw)) {
-            $tz = wp_timezone();
-            $dt = new DateTimeImmutable($raw . ' 00:00:00', $tz);
+            $dt = new DateTimeImmutable($raw . ' 00:00:00', wp_timezone());
             $utc = $dt->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
             update_post_meta($post_id, 'em_event_date', $utc);
         }
