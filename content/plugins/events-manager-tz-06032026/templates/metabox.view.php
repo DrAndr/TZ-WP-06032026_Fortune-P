@@ -14,9 +14,9 @@
         </td>
     </tr>
     <tr>
-        <th><label for="event_place"><?= __('Место проведения', 'events-manager'); ?></label></th>
+        <th><label for="em_event_place"><?= __('Место проведения', 'events-manager'); ?></label></th>
         <td>
-            <input type="text" id="event_place" name="event_place"
+            <input type="text" id="em_event_place" name="em_event_place"
                    value="<?= trim($place); ?>" class="regular-text"
                    placeholder="<?= __('Например: Москва, ул. Пушкина, 1', 'events-manager'); ?>"/>
             <p class="description"><?= __('Локация будет определена через геокодер.', 'events-manager'); ?></p>

@@ -13,7 +13,7 @@ add_action('add_meta_boxes', function (): void {
 });
 
 
-add_action('save_post_event', 'em_save_meta', 10, 2);
+add_action('save_post_events-manager', 'em_save_meta', 10, 2);
 
 
 function em_render_meta_box(WP_Post $post): void
@@ -35,7 +35,8 @@ function em_render_meta_box(WP_Post $post): void
 
     if ($lat !== '' && $lng !== '') {
         $geo_status = sprintf(
-            '<span style="color:#46b450">✔ %s</span> <code style="font-size:11px">%s, %s</code>',
+            '<span style="color:#46b450">✔ %s</span> 
+            <code style="font-size:11px">%s, %s</code>',
             __('Координаты определены:', 'events-manager'),
             trim($lat), trim($lng)
         );
@@ -66,7 +67,6 @@ function em_save_meta(int $post_id, WP_Post $post): void
     ) {
         return;
     }
-    throw new Error('Error nonce');
 
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
     if (!current_user_can('edit_post', $post_id)) return;
